@@ -108,21 +108,5 @@ FxMap will automatically:
 -   Batch all lookups for the same distributed key into a single request
 -   Populate all declared profile properties using compiled expressions
 
-[
-
-Previous
-
-FAQ
-
-](FAQ)[
-
-Next
-
-Basic Configuration
-
-](Basic-Configuration)
-
-Last updated April 6, 2026
-
 ---
 _Source: https://fxmapper.net/docs/quick-start/ — the website is always the most up to date version._

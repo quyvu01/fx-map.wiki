@@ -354,27 +354,5 @@ builder.Services.AddFxMap(cfg =>
 -   All services must have matching FxMap package versions
 -   By default, NATS uses at-most-once delivery. Enable JetStream for persistence
 
-## Next: Explore Other Transports
-
-Check out other transport options that might better suit your architecture needs.
-
-[RabbitMQ](Transports-RabbitMQ)[Kafka](Transports-Kafka)[gRPC](Transports-gRPC)
-
-[
-
-Previous
-
-RabbitMQ
-
-](Transports-RabbitMQ)[
-
-Next
-
-Kafka
-
-](Transports-Kafka)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/nats/ — the website is always the most up to date version._

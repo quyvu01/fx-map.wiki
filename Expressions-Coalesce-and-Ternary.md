@@ -144,27 +144,5 @@ public class UserProfileResponseProfile : ProfileOf<UserProfileResponse>
 }
 ```
 
-## Next: GroupBy
-
-Learn how to group collections by one or more properties with aggregations.
-
-[GroupBy](Expressions-GroupBy)
-
-[
-
-Previous
-
-Projections
-
-](Expressions-Projections)[
-
-Next
-
-GroupBy
-
-](Expressions-GroupBy)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/coalesce-ternary/ — the website is always the most up to date version._

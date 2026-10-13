@@ -88,21 +88,5 @@ curl -L https://fxmapper.net/ai-skills/fxmap-all.md -o AGENTS.md
 -   They are guidance, not a guarantee: still review generated code and run your tests.
 -   Add the `FxMap.Analyzers` package so the compiler also catches misconfigured profiles and expressions.
 
-[
-
-Previous
-
-Testing & Performance
-
-](Quality-Testing-and-Performance)[
-
-Next
-
-All Releases
-
-](Release-Notes-All-Releases)
-
-Last updated October 3, 2026
-
 ---
 _Source: https://fxmapper.net/docs/ai-skills/ — the website is always the most up to date version._

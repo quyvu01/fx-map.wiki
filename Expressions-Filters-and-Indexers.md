@@ -131,27 +131,5 @@ public class UserOrdersResponseProfile : ProfileOf<UserOrdersResponse>
 -   With EF Core, filters and indexers translate to efficient SQL WHERE and ORDER BY clauses
 -   If array is null or empty, returns null for single-element access or empty list for array mapping
 
-## Next: Functions
-
-Learn about string, date/time, math, and collection functions.
-
-[Functions](Expressions-Functions)
-
-[
-
-Previous
-
-Property Access
-
-](Expressions-Property-Access)[
-
-Next
-
-Functions
-
-](Expressions-Functions)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/array-mapping/ — the website is always the most up to date version._

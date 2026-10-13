@@ -128,27 +128,5 @@ Orders(Status = 'Done')[0 10 desc OrderDate].{
 -   Computed expressions need parentheses + alias: `{(A ?? B) as Value}`
 -   Functions can be used with or without alias: `{Name:upper}` or `{Name:upper as UpperName}`
 
-## Next: Coalesce & Ternary
-
-Learn about null-coalescing and conditional expressions.
-
-[Coalesce & Ternary](Expressions-Coalesce-and-Ternary)
-
-[
-
-Previous
-
-Aggregations
-
-](Expressions-Aggregations)[
-
-Next
-
-Coalesce & Ternary
-
-](Expressions-Coalesce-and-Ternary)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/object-mapping/ — the website is always the most up to date version._

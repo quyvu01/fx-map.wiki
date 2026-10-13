@@ -124,21 +124,5 @@ dotnet test test/FxMap.Analyzers.Tests/FxMap.Analyzers.Tests.csproj -c Release -
 
 The provider and transport tests need Docker for the databases and brokers. For the load test, start the sample services (see the `sample` folder of the repository) and send concurrent requests to the endpoint above.
 
-[
-
-Previous
-
-HotChocolate (GraphQL)
-
-](Integrations-HotChocolate-GraphQL)[
-
-Next
-
-AI Skills
-
-](AI-Assistants-AI-Skills)
-
-Last updated October 12, 2026
-
 ---
 _Source: https://fxmapper.net/docs/testing/ — the website is always the most up to date version._

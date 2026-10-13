@@ -122,27 +122,5 @@ If a host cannot be reached when FxMap asks which keys it owns, FxMap leaves it 
 
 FxMap picks the host that owns a key; it does not spread the calls of one key over several instances. To balance the load, give the host one address that does it (a service mesh, Kubernetes Service or a load balancer that understands HTTP/2).
 
-## Next: Explore Other Transports
-
-Both sides of a mapping use the same transport, and the profiles and entity configs do not change when you switch.
-
-[Transports overview](Transports-Overview)
-
-[
-
-Previous
-
-Kafka
-
-](Transports-Kafka)[
-
-Next
-
-Azure Service Bus
-
-](Transports-Azure-Service-Bus)
-
-Last updated October 12, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/grpc/ — the website is always the most up to date version._

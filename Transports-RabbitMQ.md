@@ -324,27 +324,5 @@ builder.Services.AddFxMap(cfg =>
 -   All services must have matching FxMap package versions
 -   Configure appropriate message timeouts based on your data complexity
 
-## Next: Explore Other Transports
-
-Check out other transport options that might better suit your architecture needs.
-
-[NATS](Transports-NATS)[Kafka](Transports-Kafka)[gRPC](Transports-gRPC)
-
-[
-
-Previous
-
-Overview
-
-](Transports-Overview)[
-
-Next
-
-NATS
-
-](Transports-NATS)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/rabbitmq/ — the website is always the most up to date version._

@@ -214,27 +214,5 @@ Declare distributed keys as `sealed` to prevent inheritance and improve performa
 
 After creating your configs and profiles, register them using`AddEntitiesFromAssemblyContaining<>` and`AddProfilesFromAssemblyContaining<>`inside `AddFxMap(...)`.
 
-## Ready to Map Data?
-
-Now that you understand entities and profiles, let's create your first complete data mapping!
-
-[Your First Mapping](Your-First-Mapping)
-
-[
-
-Previous
-
-Basic Configuration
-
-](Basic-Configuration)[
-
-Next
-
-Your First Mapping
-
-](Your-First-Mapping)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configure-entities/ — the website is always the most up to date version._

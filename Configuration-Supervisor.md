@@ -153,27 +153,5 @@ AWS SQS
 -   Monitor health states and set up alerts for Failed state
 -   Adjust max backoff based on your infrastructure recovery time
 
-## Next: Telemetry
-
-Enable production-grade observability with OpenTelemetry integration for distributed tracing and metrics.
-
-[Configure Telemetry](Configuration-Telemetry)
-
-[
-
-Previous
-
-Retry Policy
-
-](Configuration-Retry-Policy)[
-
-Next
-
-Telemetry
-
-](Configuration-Telemetry)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/supervisor/ — the website is always the most up to date version._

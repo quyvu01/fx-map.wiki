@@ -133,27 +133,5 @@ services:
 -   Health checks fail: probe the Http1 port; many probes cannot speak HTTP/2 without TLS.
 -   Message-based transports (NATS, RabbitMQ, Kafka, Azure Service Bus, SQS) do not need any of this.
 
-## Next: gRPC Transport
-
-See the full gRPC transport guide, including hosts, load balancing and security.
-
-[gRPC](Transports-gRPC)
-
-[
-
-Previous
-
-Telemetry
-
-](Configuration-Telemetry)[
-
-Next
-
-Analyzers
-
-](Configuration-Analyzers)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/kestrel/ — the website is always the most up to date version._

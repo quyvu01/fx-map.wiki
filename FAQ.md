@@ -127,21 +127,5 @@ Ask in our community or open an issue; we read both.
 
 [Join our Discord](https://discord.gg/XJNzPbqg7)[Open an issue](https://github.com/quyvu01/FxMap/issues)
 
-[
-
-Previous
-
-FxMap vs Alternatives
-
-](FxMap-vs-Alternatives)[
-
-Next
-
-Quick Start
-
-](Quick-Start)
-
-Last updated October 3, 2026
-
 ---
 _Source: https://fxmapper.net/docs/faq/ — the website is always the most up to date version._

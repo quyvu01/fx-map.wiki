@@ -154,21 +154,5 @@ builder.Services.AddFxMap(cfg =>
 
 Ask in the [Discord server](https://discord.gg/XJNzPbqg7) or open an issue on [GitHub](https://github.com/quyvu01/FxMap/issues). Migration stories help us improve this guide.
 
-[
-
-Previous
-
-Your First Mapping
-
-](Your-First-Mapping)[
-
-Next
-
-Service Registration
-
-](Configuration-Service-Registration)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/migrate-from-ofx/ — the website is always the most up to date version._

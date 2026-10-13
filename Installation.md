@@ -138,27 +138,5 @@ Project 'YourProject' has the following package references
    > FxMap.EntityFrameworkCore       <latest>    <latest>
    > FxMap.RabbitMq                  <latest>    <latest>
 
-## Ready for Your First Project?
-
-Now that you have FxMap installed, let's create your first mapping in a quick start guide.
-
-[Quick Start Guide](Quick-Start)
-
-[
-
-Previous
-
-Key Features
-
-](Key-Features)[
-
-Next
-
-FxMap vs Alternatives
-
-](FxMap-vs-Alternatives)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/installation/ — the website is always the most up to date version._

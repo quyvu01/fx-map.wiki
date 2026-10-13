@@ -203,27 +203,5 @@ FxMap integrates with ASP.NET Core logging. Even when exceptions are swallowed, 
 -   Silent failures can make debugging difficult in production
 -   Monitor logs even when exceptions are not thrown
 
-## Next: Retry Policy
-
-Learn how to configure retry policies for resilient data fetching operations.
-
-[Retry Policy Configuration](Configuration-Retry-Policy)
-
-[
-
-Previous
-
-Strongly Typed IDs
-
-](Configuration-Strongly-Typed-IDs)[
-
-Next
-
-Retry Policy
-
-](Configuration-Retry-Policy)
-
-Last updated October 12, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/error-handling/ — the website is always the most up to date version._

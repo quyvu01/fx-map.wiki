@@ -309,27 +309,5 @@ public class UserDataLoader : BatchDataLoader<string, UserDto>
 
 Use FxMap expressions to only fetch the fields your GraphQL query actually requests. This prevents over-fetching and improves performance.
 
-## Powerful GraphQL + FxMap Combo
-
-Combine the flexibility of GraphQL with the power of FxMap's FluentAPI-based mapping for the ultimate microservices data layer.
-
-[Get Started](Quick-Start)
-
-[
-
-Previous
-
-AWS SQS
-
-](Transports-AWS-SQS)[
-
-Next
-
-Testing & Performance
-
-](Quality-Testing-and-Performance)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/integrations/hotchocolate/ — the website is always the most up to date version._

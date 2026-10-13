@@ -123,27 +123,5 @@ UseDistributedKey<UserDistributedKey>()
 -   Always call `next` unless you mean to short-circuit the request.
 -   Pipelines can run for many requests at once, so keep them stateless and use dependency injection for what they need.
 
-## Next: Pipeline Configuration
-
-Learn how to configure send and receive pipelines for request/response processing.
-
-[Pipeline Configuration](Configuration-Pipelines)
-
-[
-
-Previous
-
-Entities & Profiles
-
-](Configuration-Entities-and-Profiles)[
-
-Next
-
-Pipelines
-
-](Configuration-Pipelines)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/handlers/ — the website is always the most up to date version._

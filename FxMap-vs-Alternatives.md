@@ -164,27 +164,5 @@ You declare which DTO properties come from which service; FxMap batches the ids,
 
 These approaches are not exclusive. FxMap also integrates with [HotChocolate](Integrations-HotChocolate-GraphQL), so a GraphQL API can have its response types filled by FxMap.
 
-## Try It
-
-The quick start takes about five minutes, and a mapping is a few lines.
-
-[Quick Start](Quick-Start)
-
-[
-
-Previous
-
-Installation
-
-](Installation)[
-
-Next
-
-FAQ
-
-](FAQ)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/compare/ — the website is always the most up to date version._

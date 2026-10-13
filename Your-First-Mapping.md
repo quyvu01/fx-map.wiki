@@ -218,27 +218,5 @@ You've created your first FxMap mapping with zero boilerplate:
 -   The .Of(x => x.UserId) property must exist and be populated before calling MapDataAsync
 -   Remember to await MapDataAsync() — it is an async operation
 
-## Learn Advanced Configuration
-
-Now that you understand the basics, explore service registration, pipelines, retry policies, and more.
-
-[Service Registration](Configuration-Service-Registration)
-
-[
-
-Previous
-
-Configure Entities
-
-](Configure-Entities)[
-
-Next
-
-Migrate from OfX
-
-](Migrate-from-OfX)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/first-mapping/ — the website is always the most up to date version._

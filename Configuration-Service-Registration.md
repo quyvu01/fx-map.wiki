@@ -176,27 +176,5 @@ app.Run();
 -   Calling the removed `AddHandlersFromNamespaceContaining` — use pipelines instead (see v2.0 migration guide)
 -   Using mismatched versions across FxMap packages
 
-## Next: Entities & Profiles Configuration
-
-Learn more about configuring EntityConfigureOf and ProfileOf classes in detail.
-
-[Entities & Profiles Configuration](Configuration-Entities-and-Profiles)
-
-[
-
-Previous
-
-Migrate from OfX
-
-](Migrate-from-OfX)[
-
-Next
-
-Entities & Profiles
-
-](Configuration-Entities-and-Profiles)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/service-registration/ — the website is always the most up to date version._

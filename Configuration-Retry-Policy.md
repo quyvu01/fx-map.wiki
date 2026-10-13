@@ -256,27 +256,5 @@ The retry policy applies to these FxMap operations:
 -   Retrying non-idempotent operations can cause data inconsistencies
 -   Not logging retries makes it difficult to diagnose intermittent issues
 
-## Next: Supervisor
-
-Learn how to configure automatic failure recovery with the Supervisor pattern.
-
-[Supervisor](Configuration-Supervisor)
-
-[
-
-Previous
-
-Error Handling
-
-](Configuration-Error-Handling)[
-
-Next
-
-Supervisor
-
-](Configuration-Supervisor)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/retry-policy/ — the website is always the most up to date version._

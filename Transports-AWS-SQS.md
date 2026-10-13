@@ -188,27 +188,5 @@ Use CloudWatch to monitor queue depth, message age, and processing rates
 
 Use LocalStack for local development and testing before deploying to AWS
 
-## Ready for AWS?
-
-Start building distributed data mapping with AWS SQS integration.
-
-[View All Transports](Transports-Overview)
-
-[
-
-Previous
-
-Azure Service Bus
-
-](Transports-Azure-Service-Bus)[
-
-Next
-
-HotChocolate (GraphQL)
-
-](Integrations-HotChocolate-GraphQL)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/aws-sqs/ — the website is always the most up to date version._

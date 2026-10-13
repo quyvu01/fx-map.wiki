@@ -121,27 +121,5 @@ Your FxMap configuration is now set up! The framework is ready to:
 
 Remember: All FxMap packages (FxMap, FxMap.EntityFrameworkCore, FxMap.RabbitMq, etc.) must have the same version number to ensure compatibility.
 
-## Next: Configure Entities & Profiles
-
-Now that FxMap is configured, learn how to configure entities and define DTO profiles.
-
-[Configure Entities](Configure-Entities)
-
-[
-
-Previous
-
-Quick Start
-
-](Quick-Start)[
-
-Next
-
-Configure Entities
-
-](Configure-Entities)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/basic-configuration/ — the website is always the most up to date version._

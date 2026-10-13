@@ -193,27 +193,5 @@ builder.Services.AddFxMap(cfg =>
 -   Not calling next() will short-circuit the pipeline
 -   Generic pipelines (TKey) allow key-specific processing
 
-## Next: Strongly Typed IDs
-
-Learn how to configure FxMap to work with strongly typed ID patterns.
-
-[Strongly Typed IDs](Configuration-Strongly-Typed-IDs)
-
-[
-
-Previous
-
-Handlers
-
-](Configuration-Handlers)[
-
-Next
-
-Strongly Typed IDs
-
-](Configuration-Strongly-Typed-IDs)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/pipelines/ — the website is always the most up to date version._

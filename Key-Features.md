@@ -171,8 +171,6 @@ A skill for Claude Code, and a single instructions file for Cursor, GitHub Copil
 
 This site publishes [llms.txt](https://fxmapper.net/llms.txt) and [llms-full.txt](https://fxmapper.net/llms-full.txt), the whole documentation in plain text.
 
-[Get the AI skills](AI-Assistants-AI-Skills)
-
 ## Powerful Expressions
 
 Advanced filtering, aggregation, groupBy, and projection with intuitive SQL-like DSL, used inside `.For(x => x.Prop, "expression")` in your profiles.
@@ -192,28 +190,6 @@ public class OrderResponseProfile : ProfileOf<OrderResponse>
     }
 }
 ```
-
-## Ready to Install?
-
-Learn how to install FxMap and start building better microservices in minutes.
-
-[Installation Guide](Installation)
-
-[
-
-Previous
-
-What is FxMap?
-
-](Home)[
-
-Next
-
-Installation
-
-](Installation)
-
-Last updated October 13, 2026
 
 ---
 _Source: https://fxmapper.net/docs/key-features/ — the website is always the most up to date version._

@@ -136,21 +136,5 @@ Compose rich response DTOs by automatically fetching related data from backend s
 
 Seamlessly integrate with HotChocolate to resolve nested fields across service boundaries.
 
-## Ready to Get Started?
-
-Learn about FxMap's key features and see how it can transform your microservices architecture.
-
-[Explore Key Features](Key-Features)
-
-[
-
-Next
-
-Key Features
-
-](Key-Features)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/ — the website is always the most up to date version._

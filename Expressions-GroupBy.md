@@ -147,21 +147,5 @@ Orders(Year = 2024, Status != 'Cancelled'):groupBy(Month).{
 -   Maximum 5 key properties supported for multi-key groupBy
 -   Single-key groupBy has no limit
 
-[
-
-Previous
-
-Coalesce & Ternary
-
-](Expressions-Coalesce-and-Ternary)[
-
-Next
-
-Overview
-
-](Data-Providers-Overview)
-
-Last updated October 7, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/groupby/ — the website is always the most up to date version._

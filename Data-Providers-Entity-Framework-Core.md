@@ -157,27 +157,5 @@ The mapper gathers the distinct ids of all the objects and sends one request for
 
 FxMap, FxMap.EntityFrameworkCore and the transport package must have the same version. If you wrote a data provider of your own on `QueryHandlerBuilder`, override `BuildProjectionWithErrors` to support the isolation of 4.1.3.
 
-## Next: Explore MongoDB
-
-Learn how to use FxMap with MongoDB for document-based data storage.
-
-[MongoDB Provider](Data-Providers-MongoDB)
-
-[
-
-Previous
-
-Overview
-
-](Data-Providers-Overview)[
-
-Next
-
-MongoDB
-
-](Data-Providers-MongoDB)
-
-Last updated October 12, 2026
-
 ---
 _Source: https://fxmapper.net/docs/data-providers/ef-core/ — the website is always the most up to date version._

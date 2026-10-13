@@ -128,27 +128,5 @@ Orders(CreatedAt:year = 2024)
 Orders(CreatedAt:daysAgo < 7)
 ```
 
-## Next: Aggregations
-
-Learn about count, sum, average, min, max and other aggregation functions.
-
-[Aggregations](Expressions-Aggregations)
-
-[
-
-Previous
-
-Filters & Indexers
-
-](Expressions-Filters-and-Indexers)[
-
-Next
-
-Aggregations
-
-](Expressions-Aggregations)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/functions/ — the website is always the most up to date version._

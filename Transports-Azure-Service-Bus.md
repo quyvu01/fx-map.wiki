@@ -394,27 +394,5 @@ builder.Services.AddFxMap(cfg =>
 // - Throttling events
 ```
 
-## Next: Explore Other Transports
-
-Check out other transport options that might better suit your architecture needs.
-
-[RabbitMQ](Transports-RabbitMQ)[NATS](Transports-NATS)[Kafka](Transports-Kafka)[gRPC](Transports-gRPC)
-
-[
-
-Previous
-
-gRPC
-
-](Transports-gRPC)[
-
-Next
-
-AWS SQS
-
-](Transports-AWS-SQS)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/azure-servicebus/ — the website is always the most up to date version._

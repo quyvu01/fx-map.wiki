@@ -160,27 +160,5 @@ public class OrderStatusResponseProfile : ProfileOf<OrderStatusResponse>
 }
 ```
 
-## Next: Projections
-
-Learn how to select and transform specific properties with projections and aliases.
-
-[Projections](Expressions-Projections)
-
-[
-
-Previous
-
-Functions
-
-](Expressions-Functions)[
-
-Next
-
-Projections
-
-](Expressions-Projections)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/aggregations/ — the website is always the most up to date version._

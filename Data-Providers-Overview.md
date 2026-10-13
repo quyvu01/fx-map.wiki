@@ -29,8 +29,6 @@ Automatic JOIN generation
 
 Change tracking support
 
-[Learn More](Data-Providers-Entity-Framework-Core)
-
 ### MongoDB
 
 For NoSQL document databases. Leverages MongoDB's aggregation pipeline to efficiently fetch and transform data based on your expressions.
@@ -40,8 +38,6 @@ Aggregation pipelines
 Document projection
 
 Collection lookups
-
-[Learn More](Data-Providers-MongoDB)
 
 ## Basic Configuration
 
@@ -92,28 +88,6 @@ All FxMap expressions are compiled to optimized code at startup, not using slow 
 | Existing EF Core application | Entity Framework Core |
 | Schema-less flexible data | MongoDB |
 | Transaction support required | Entity Framework Core |
-
-## Get Started with a Data Provider
-
-Choose your database technology and learn how to configure the corresponding data provider.
-
-[Entity Framework Core](Data-Providers-Entity-Framework-Core)[MongoDB](Data-Providers-MongoDB)
-
-[
-
-Previous
-
-GroupBy
-
-](Expressions-GroupBy)[
-
-Next
-
-Entity Framework Core
-
-](Data-Providers-Entity-Framework-Core)
-
-Last updated October 9, 2026
 
 ---
 _Source: https://fxmapper.net/docs/data-providers/ — the website is always the most up to date version._

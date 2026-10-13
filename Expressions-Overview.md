@@ -102,27 +102,5 @@ Orders:groupBy(Year, Month).{Year, Month, :sum(Total) as Total}
 -   Comma `,` in filter equals `&&` (AND)
 -   `Orders(A = 'x', B = 'y')` = `Orders(A = 'x' && B = 'y')`
 
-## Dive Deeper
-
-Explore each expression feature in detail to unlock the full power of FxMap.
-
-[Property Access & Navigation](Expressions-Property-Access)
-
-[
-
-Previous
-
-Analyzers
-
-](Configuration-Analyzers)[
-
-Next
-
-Property Access
-
-](Expressions-Property-Access)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/ — the website is always the most up to date version._

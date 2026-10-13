@@ -323,27 +323,5 @@ public record struct ProductId(Guid Value) : IStronglyTypedId<Guid>;
 -   The CanConvert method should validate the input string before conversion
 -   Converters are only needed for ID properties, not all strongly typed properties
 
-## Next: Error Handling
-
-Learn how to configure error handling and debugging options in FxMap.
-
-[Error Handling](Configuration-Error-Handling)
-
-[
-
-Previous
-
-Pipelines
-
-](Configuration-Pipelines)[
-
-Next
-
-Error Handling
-
-](Configuration-Error-Handling)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/strongly-typed-ids/ — the website is always the most up to date version._

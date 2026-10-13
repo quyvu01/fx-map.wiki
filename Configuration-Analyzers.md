@@ -171,27 +171,5 @@ This is a **syntax-only validator**. The analyzer does NOT:
 
 These checks occur at **runtime** when FxMap processes your expressions.
 
-## Ready to Write Expressions?
-
-With analyzers installed, you're ready to write safe FxMap expressions. Learn the expression syntax.
-
-[Learn Expressions](Expressions-Overview)
-
-[
-
-Previous
-
-Kestrel (HTTP/2)
-
-](Configuration-Kestrel-HTTP-2)[
-
-Next
-
-Overview
-
-](Expressions-Overview)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/analyzers/ — the website is always the most up to date version._

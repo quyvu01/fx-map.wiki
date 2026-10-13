@@ -375,27 +375,5 @@ builder.Services.AddFxMap(cfg =>
 -   Monitor disk space as Kafka persists all messages
 -   Consider topic retention policies based on your data requirements
 
-## Next: Explore Other Transports
-
-Check out other transport options that might better suit your architecture needs.
-
-[RabbitMQ](Transports-RabbitMQ)[NATS](Transports-NATS)[gRPC](Transports-gRPC)
-
-[
-
-Previous
-
-NATS
-
-](Transports-NATS)[
-
-Next
-
-gRPC
-
-](Transports-gRPC)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/transports/kafka/ — the website is always the most up to date version._

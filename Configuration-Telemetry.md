@@ -216,27 +216,5 @@ dotnet add package Azure.Monitor.OpenTelemetry.Exporter
 
 For a walkthrough of reading a trace, see [Tracing FxMap with OpenTelemetry](https://fxmapper.net/blog/tracing-fxmap-with-opentelemetry/).
 
-## Next: Code Analyzers
-
-Catch mistakes in profiles and expressions while you compile.
-
-[Analyzers](Configuration-Analyzers)
-
-[
-
-Previous
-
-Supervisor
-
-](Configuration-Supervisor)[
-
-Next
-
-Kestrel (HTTP/2)
-
-](Configuration-Kestrel-HTTP-2)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/telemetry/ — the website is always the most up to date version._

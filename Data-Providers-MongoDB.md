@@ -328,27 +328,5 @@ Register all collections that will be accessed by FxMap during startup for prope
 
 Ensure all FxMap packages (FxMap, FxMap.MongoDb, and any transport packages) have matching version numbers for compatibility.
 
-## Next: Explore Transports
-
-Learn how to enable cross-service communication in microservices architectures.
-
-[Transports Overview](Transports-Overview)
-
-[
-
-Previous
-
-Entity Framework Core
-
-](Data-Providers-Entity-Framework-Core)[
-
-Next
-
-Overview
-
-](Transports-Overview)
-
-Last updated October 12, 2026
-
 ---
 _Source: https://fxmapper.net/docs/data-providers/mongodb/ — the website is always the most up to date version._

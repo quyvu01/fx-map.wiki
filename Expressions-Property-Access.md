@@ -108,27 +108,5 @@ When you use navigation expressions, FxMap intelligently handles the data fetchi
 -   Returns `null` instead of throwing `NullReferenceException`
 -   If any relationship is null, the target property will remain its default value
 
-## Next: Filters & Indexers
-
-Learn how to filter collections and use pagination with sorting.
-
-[Filters & Indexers](Expressions-Filters-and-Indexers)
-
-[
-
-Previous
-
-Overview
-
-](Expressions-Overview)[
-
-Next
-
-Filters & Indexers
-
-](Expressions-Filters-and-Indexers)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/expressions/navigation/ — the website is always the most up to date version._

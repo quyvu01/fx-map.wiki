@@ -364,27 +364,5 @@ builder.Services.AddFxMap(cfg =>
 -   Forgetting to call `UseDistributedKey<TKey>()` (or the string overload `UseDistributedKey("KeyName")`) in an entity config breaks the contract
 -   Registering the wrong assembly will cause configs to not be found
 
-## Next: Handler Configuration
-
-Learn how to configure custom handlers for processing distributed key requests.
-
-[Handler Configuration](Configuration-Handlers)
-
-[
-
-Previous
-
-Service Registration
-
-](Configuration-Service-Registration)[
-
-Next
-
-Handlers
-
-](Configuration-Handlers)
-
-Last updated October 9, 2026
-
 ---
 _Source: https://fxmapper.net/docs/configuration/entities-and-profiles/ — the website is always the most up to date version._
