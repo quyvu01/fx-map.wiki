@@ -1,0 +1,1 @@
+Welcome to the FxMap wiki! Full documentation: https://fxmapper.net
