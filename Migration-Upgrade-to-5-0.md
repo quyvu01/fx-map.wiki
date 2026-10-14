@@ -130,6 +130,5 @@ The full details of the new functions are in [Filters, Sorting & Paging](Express
 
 The changelog of the release is [docs/changelogs/v5.0.0.md](https://github.com/quyvu01/FxMap/blob/main/docs/changelogs/v5.0.0.md) in the repository.
 
-
 ---
 _Source: https://fxmapper.net/docs/migrate-to-v5/ — the website is always the most up to date version._

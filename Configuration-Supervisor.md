@@ -82,7 +82,7 @@ cfg.ConfigureSupervisor(opts =>
     opts.CircuitBreakerThreshold = 3;
  
     // Circuit breaker reset timeout
-    opts.CircuitBreakerResetTimeout = TimeSpan.FromMinutes(1);
+    opts.CircuitBreakerResetTime = TimeSpan.FromMinutes(1);
 });
 ```
 

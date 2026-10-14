@@ -1,6 +1,6 @@
 # Apache Kafka Transport
 
-Distributed event streaming platform for high-throughput, fault-tolerant data mapping across microservices.
+Request and response between services over Kafka topics: one request topic for each distributed key, with the partitions and the replication factor you choose.
 
 ## Installation
 
@@ -8,11 +8,7 @@ Distributed event streaming platform for high-throughput, fault-tolerant data ma
 dotnet add package FxMap.Kafka
 ```
 
-Or via Package Manager Console:
-
-```powershell
-Install-Package FxMap.Kafka
-```
+Every service that maps data needs the core `FxMap` package, and the owning service also needs a [data provider](Data-Providers-Overview). All FxMap.\* packages must use the same version.
 
 ## Configuration
 
@@ -21,20 +17,12 @@ Install-Package FxMap.Kafka
 ### Basic Configuration
 
 ```csharp
-using FxMap;
-using FxMap.Kafka;
- 
-var builder = WebApplication.CreateBuilder(args);
- 
 builder.Services.AddFxMap(cfg =>
 {
     cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
     cfg.AddProfilesFromAssemblyContaining<SomeProfileAssemblyMarker>();
     cfg.AddKafka(c => c.Host("localhost:9092"));
 });
- 
-var app = builder.Build();
-app.Run();
 ```
 
 ### Several Brokers
@@ -65,213 +53,6 @@ cfg.AddKafka(c =>
 
 A process shares one Kafka producer between its client and its server.
 
-## Service Implementation
-
-On the service side, implement `IDistributedMapper` to handle incoming mapping requests:
-
-```csharp
-using FxMap;
-using Microsoft.EntityFrameworkCore;
- 
-public class UserService : IDistributedMapper
-{
-    private readonly ApplicationDbContext _dbContext;
- 
-    public UserService(ApplicationDbContext dbContext)
-    {
-        _dbContext = dbContext;
-    }
- 
-    public async Task<List<Dictionary<string, object?>>> HandleMappingRequest(
-        DataMappingRequest request)
-    {
-        // request.Ids contains the list of IDs to fetch
-        // request.Expression contains the fields to return
- 
-        var users = await _dbContext.Users
-            .Where(u => request.Ids.Contains(u.Id))
-            .ToListAsync();
- 
-        // Map to dictionary format
-        return users.Select(u => new Dictionary<string, object?>
-        {
-            ["Id"] = u.Id,
-            ["Name"] = u.Name,
-            ["Email"] = u.Email
-        }).ToList();
-    }
-}
- 
-// Register in Program.cs
-builder.Services.AddScoped<IDistributedMapper, UserService>();
- 
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(c => c.Host("localhost:9092"));
-});
-```
-
-## Complete Example
-
-### 1\. Define Distributed Key & Entity Config
-
-```csharp
-// Distributed key (shared contract)
-public sealed class UserDistributedKey : IDistributedKey;
- 
-// Entity config on the data-provider side
-public class UserConfig : EntityConfigureOf<User>
-{
-    protected override void Configure()
-    {
-        Id(x => x.Id);
-        DefaultProperty(x => x.Name);
-        UseDistributedKey<UserDistributedKey>();
-    }
-}
-```
-
-### 2\. Client-Side Usage
-
-```csharp
-// DTO
-public class OrderResponse
-{
-    public string Id { get; set; }
-    public string UserId { get; set; }
-    public decimal Amount { get; set; }
-    public UserDto User { get; set; }
-}
- 
-// Profile
-public class OrderResponseProfile : ProfileOf<OrderResponse>
-{
-    protected override void Configure()
-    {
-        UseDistributedKey<UserDistributedKey>()
-            .Of(x => x.UserId)
-            .For(x => x.User, "{ Id, Name, Email }");
-    }
-}
- 
-public class UserDto
-{
-    public string Id { get; set; }
-    public string Name { get; set; }
-    public string Email { get; set; }
-}
- 
-// Controller
-[ApiController]
-[Route("api/[controller]")]
-public class OrdersController : ControllerBase
-{
-    private readonly IDistributedMapper _mapper;
-    private readonly OrderDbContext _dbContext;
- 
-    public OrdersController(IDistributedMapper mapper, OrderDbContext dbContext)
-    {
-        _mapper = mapper;
-        _dbContext = dbContext;
-    }
- 
-    [HttpGet("{id}")]
-    public async Task<ActionResult<OrderResponse>> GetOrder(string id)
-    {
-        var order = await _dbContext.Orders.FindAsync(id);
-        if (order == null) return NotFound();
- 
-        var response = new OrderResponse
-        {
-            Id = order.Id,
-            UserId = order.UserId,
-            Amount = order.Amount
-        };
- 
-        // FxMap automatically fetches User data via Kafka
-        await _mapper.MapDataAsync(response);
- 
-        return Ok(response);
-    }
-}
-```
-
-### 3\. Service-Side Implementation
-
-```csharp
-// User service that handles Kafka requests
-public class UserService : IDistributedMapper
-{
-    private readonly UserDbContext _dbContext;
-    private readonly ILogger<UserService> _logger;
- 
-    public UserService(UserDbContext dbContext, ILogger<UserService> logger)
-    {
-        _dbContext = dbContext;
-        _logger = logger;
-    }
- 
-    public async Task<List<Dictionary<string, object?>>> HandleMappingRequest(
-        DataMappingRequest request)
-    {
-        _logger.LogInformation(
-            "Handling mapping request for {Count} user IDs",
-            request.Ids.Count);
- 
-        var users = await _dbContext.Users
-            .Where(u => request.Ids.Contains(u.Id))
-            .ToListAsync();
- 
-        return users.Select(u => new Dictionary<string, object?>
-        {
-            ["Id"] = u.Id,
-            ["Name"] = u.Name,
-            ["Email"] = u.Email
-        }).ToList();
-    }
-}
- 
-// Program.cs for User service
-var builder = WebApplication.CreateBuilder(args);
- 
-builder.Services.AddDbContext<UserDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
- 
-builder.Services.AddScoped<IDistributedMapper, UserService>();
- 
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(c => c.Host("localhost:9092"));
-});
- 
-var app = builder.Build();
-app.Run();
-```
-
-## Key Advantages
-
-### Massive Throughput
-
-Handle millions of messages per second with horizontal scalability across multiple brokers and partitions.
-
-### Durability and Persistence
-
-All messages are persisted to disk and replicated across brokers for fault tolerance and data safety.
-
-### Event Streaming
-
-Perfect for event-driven architectures with support for event sourcing and stream processing.
-
-### Horizontal Scalability
-
-Scale out by adding more brokers and partitions without downtime or data loss.
-
-### Rich Ecosystem
-
-Extensive tooling including Kafka Streams, Kafka Connect, and third-party integrations.
-
 ## Partitions and Replication
 
 Since 4.1.5 you can set the number of partitions and the replication factor of the topics that FxMap creates. Both were fixed at 1 before, which does not fit a cluster of several brokers or several instances of a service.
@@ -295,20 +76,78 @@ cfg.AddKafka(c =>
 
 Requests go to the topic `fxmap-request-topic-{distributed key full name}` (in lower case), which FxMap creates for you. Each application listens for responses on `fxmap-response-topic-[application.friendly.name]`. Do not use these topics for anything else.
 
-### Performance Tips
+## Server: the service that owns the data
 
--   Use as many partitions as the instances of a service that should work at the same time
--   Requests are batched per distributed key, so a hundred objects make one request
--   Monitor consumer lag and adjust the number of consumer instances
+Register the entities and a data provider as usual, and add Kafka. The service consumes the request topic of each distributed key it owns, and no endpoint is needed:
 
-### Important Notes
+```csharp
+builder.Services.AddFxMap(cfg =>
+    {
+        cfg.AddEntitiesFromAssemblyContaining<UserConfig>();
+        cfg.AddKafka(c => c.Host("localhost:9092"));
+    })
+    .AddEntityFrameworkCore(c => c.AddDbContexts(typeof(UserDbContext)));
+```
 
--   Ensure Kafka brokers are running and accessible from all services
--   Use the same bootstrap servers configuration across all services
--   All services must have matching FxMap package versions
--   Set the replication factor (usually 3) in a cluster, so the topics survive the loss of a broker
--   Monitor disk space as Kafka persists all messages
--   Consider topic retention policies based on your data requirements
+## How a request travels
+
+1.  Each request holds the ids and the expressions for one distributed key and one level. A hundred objects that need a `UserName` make one request.
+2.  The client produces it to the request topic of the key and reads the answer on its response topic.
+3.  The owner answers with the values, and with the expression errors it isolated ([4.1.3+](Data-Providers-Entity-Framework-Core#isolate-expression-errors)).
+4.  If nobody answers within the request timeout (30 seconds by default, `cfg.SetRequestTimeOut(...)`), the request fails. See [Retry Policy](Configuration-Retry-Policy) to retry it.
+
+## Complete example
+
+```csharp
+// Shared contract
+public sealed class UserDistributedKey : IDistributedKey;
+ 
+// Owner (users service): the entity and how it is exposed
+public class UserConfig : EntityConfigureOf<User>
+{
+    protected override void Configure()
+    {
+        Id(x => x.Id);
+        DefaultProperty(x => x.Name);
+        UseDistributedKey<UserDistributedKey>();
+    }
+}
+ 
+// Client (orders service): the DTO and where its values come from
+public class OrderResponse
+{
+    public string Id { get; set; }
+    public string UserId { get; set; }
+    public string? UserName { get; set; }
+    public string? UserEmail { get; set; }
+}
+ 
+public class OrderResponseProfile : ProfileOf<OrderResponse>
+{
+    protected override void Configure() =>
+        UseDistributedKey<UserDistributedKey>()
+            .Of(x => x.UserId)
+            .For(x => x.UserName)
+            .For(x => x.UserEmail, "Email");
+}
+ 
+// In an endpoint of the orders service
+await distributedMapper.MapDataAsync(orders);
+```
+
+## Good to know
+
+### Supervised servers
+
+The servers run under the [supervisor](Configuration-Supervisor), which restarts a server that fails. Since 4.1.5 a Kafka server can be started again after it was stopped: it creates its consumer on each start.
+
+### Plan the partitions
+
+Use as many partitions as the instances of a service that should work at the same time, and monitor the consumer lag to decide how many instances you need.
+
+### Replication in a cluster
+
+Set the replication factor (usually 3) in a cluster, so the topics survive the loss of a broker. Topics that already exist keep their settings.
 
 ---
 _Source: https://fxmapper.net/docs/transports/kafka/ — the website is always the most up to date version._

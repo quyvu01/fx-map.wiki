@@ -81,13 +81,13 @@ builder.Services.AddFxMap(cfg =>
     // Configure transport (examples below)
     cfg.AddRabbitMq(config => config.Host("localhost", "/"));
     // OR
-    cfg.AddNats(config => config.Url("nats://localhost:4222"));
+    cfg.AddNats(c => c.NatsOpts(opts => opts.Url = "nats://localhost:4222"));
     // OR
-    cfg.AddKafka(config => config.BootstrapServers("localhost:9092"));
+    cfg.AddKafka(c => c.Host("localhost:9092"));
     // OR
     cfg.AddGrpcClients(c => c.AddGrpcHosts("http://localhost:5001"));
     // OR
-    cfg.AddAzureServiceBus(config => config.ConnectionString("..."));
+    cfg.AddAzureServiceBus(c => c.Host("Endpoint=sb://..."));
     // OR
     cfg.AddSqs(sqs => sqs.Region(RegionEndpoint.USEast1));
 });
@@ -103,13 +103,13 @@ FxMap automatically routes requests to the correct service based on the distribu
 
 Multiple requests for the same entity type are automatically batched into a single transport call for optimal performance.
 
-### Intelligent Caching
+### The Same Code on Every Transport
 
-Built-in caching prevents duplicate requests within the same operation, reducing network overhead.
+Profiles and entity configs do not change when you switch the transport: only the registration call changes.
 
-### Error Handling & Retry
+### Retry and Supervision
 
-Configurable retry policies and circuit breakers ensure resilient communication between services.
+A configurable retry policy for a failed request, and a supervisor with a circuit breaker that restarts a failing server on the brokered transports.
 
 ---
 _Source: https://fxmapper.net/docs/transports/ — the website is always the most up to date version._

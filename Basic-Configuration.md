@@ -68,10 +68,7 @@ builder.Services.AddFxMap(cfg =>
 builder.Services.AddFxMap(cfg => 
 { 
       // Other configurations 
-      cfg.AddNats(config =>
-      {
-          config.Url("nats://localhost:4222");
-      });
+      cfg.AddNats(c => c.NatsOpts(opts => opts.Url = "nats://localhost:4222"));
 })
 ```
 

@@ -139,35 +139,19 @@ Example: `fxmap-response-webserver1-a1b2c3d4`
 
 Avoid creating queues with names matching FxMap's reserved patterns to prevent conflicts with the framework's automated queue management.
 
-## Service Implementation
+## Server: the service that owns the data
 
-On the service side, implement `IDistributedMapper` to handle incoming mapping requests:
+Register the entities and a data provider as usual, and add SQS. The service polls the request queue of each distributed key it owns, and no endpoint is needed:
 
 ```csharp
-using FxMap;
-using FxMap.Aws.Sqs;
 using Amazon;
  
-public class Program
-{
-    public static void Main(string[] args)
+builder.Services.AddFxMap(cfg =>
     {
-        var builder = WebApplication.CreateBuilder(args);
- 
-        builder.Services.AddFxMap(cfg =>
-        {
-            cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-            cfg.AddModelConfigurationsFromNamespaceContaining<User>();
-            cfg.AddSqs(sqs =>
-            {
-                sqs.Region(RegionEndpoint.USEast1);
-            });
-        });
- 
-        var app = builder.Build();
-        app.Run();
-    }
-}
+        cfg.AddEntitiesFromAssemblyContaining<UserConfig>();
+        cfg.AddSqs(sqs => sqs.Region(RegionEndpoint.USEast1));
+    })
+    .AddEntityFrameworkCore(c => c.AddDbContexts(typeof(UserDbContext)));
 ```
 
 ## Best Practices

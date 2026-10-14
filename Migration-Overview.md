@@ -27,6 +27,5 @@ Every release with a breaking change has a guide here: what stops working, how t
 | 4.x → 5.0 | Yes. The expression language changed. | [Upgrade to 5.0](Migration-Upgrade-to-5-0) |
 | OfX → FxMap | Yes. A new package family and a fluent API. | [Migrate from OfX](Migration-Migrate-from-OfX) |
 
-
 ---
 _Source: https://fxmapper.net/docs/migration/ — the website is always the most up to date version._
