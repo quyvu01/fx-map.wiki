@@ -47,6 +47,14 @@ builder.Services.AddFxMap(cfg =>
 | `OneForAll` | All servers restart when one fails | Tightly coupled services |
 | `RestForOne` | Failed server and those started after it restart | Sequential dependencies |
 
+Fixed in 4.1.5
+
+-   A server of NATS, SQS or Kafka can be started again after the supervisor stopped it. Before, the next start failed with `ObjectDisposedException`. The default strategy (`OneForOne`) never stops a server, so it was not affected.
+-   After the restart of every server with `OneForAll`, a server that was running was reported as `Stopped`.
+-   `RestForOne` restarts the servers registered after the failed one, in the order of their registration. It used the order of a dictionary.
+
+A known limit of NATS: a request sent in the few milliseconds after a server was stopped can reach its subscription before the NATS server has processed the unsubscribe, and it ends at the request timeout. It matters only when a server is stopped and started again at once, as `OneForAll` and `RestForOne` do.
+
 ## Configuration Options
 
 ```csharp

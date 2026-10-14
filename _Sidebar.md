@@ -12,7 +12,6 @@
 - [Basic Configuration](Basic-Configuration)
 - [Configure Entities](Configure-Entities)
 - [Your First Mapping](Your-First-Mapping)
-- [Migrate from OfX](Migrate-from-OfX)
 
 **Configuration**
 - [Service Registration](Configuration-Service-Registration)
@@ -30,7 +29,7 @@
 **Expressions**
 - [Overview](Expressions-Overview)
 - [Property Access](Expressions-Property-Access)
-- [Filters & Indexers](Expressions-Filters-and-Indexers)
+- [Filters, Sorting & Paging](Expressions-Filters-Sorting-and-Paging)
 - [Functions](Expressions-Functions)
 - [Aggregations](Expressions-Aggregations)
 - [Projections](Expressions-Projections)
@@ -59,6 +58,11 @@
 
 **AI Assistants**
 - [AI Skills](AI-Assistants-AI-Skills)
+
+**Migration**
+- [Overview](Migration-Overview)
+- [Upgrade to 5.0](Migration-Upgrade-to-5-0)
+- [Migrate from OfX](Migration-Migrate-from-OfX)
 
 **Release Notes**
 - [All Releases](https://github.com/quyvu01/FxMap/releases)

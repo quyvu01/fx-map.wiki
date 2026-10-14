@@ -289,9 +289,9 @@ public class CountryResponseProfile : ProfileOf<CountryResponse>
     {
         UseDistributedKey<CountryDistributedKey>()
             .Of(x => x.CountryId)
-            .For(x => x.FirstProvinceName, "Provinces[0].Name")
-            .For(x => x.FirstProvinceByName, "Provinces[0 asc Name].Name")
-            .For(x => x.LargeProvinces, "Provinces[Population > 1000000]");
+            .For(x => x.FirstProvinceName, "Provinces:first.Name")
+            .For(x => x.FirstProvinceByName, "Provinces:orderBy(Name):first.Name")
+            .For(x => x.LargeProvinces, "Provinces:where(Population > 1000000)");
     }
 }
 ```
@@ -327,6 +327,8 @@ Register all collections that will be accessed by FxMap during startup for prope
 ### Version Compatibility
 
 Ensure all FxMap packages (FxMap, FxMap.MongoDb, and any transport packages) have matching version numbers for compatibility.
+
+`:orderBy` uses `$sortArray`, which needs MongoDB 5.2 or newer: on an older server it fails. The keys of `:orderBy` are named as written in the expression, so a field renamed with `[BsonElement]` is not translated. The driver is `MongoDB.Driver` 3.9.0 or newer since 4.1.4.
 
 ---
 _Source: https://fxmapper.net/docs/data-providers/mongodb/ — the website is always the most up to date version._

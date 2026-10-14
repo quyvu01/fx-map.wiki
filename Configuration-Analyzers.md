@@ -44,16 +44,16 @@ The analyzer validates six key aspects of FxMap expressions:
 
 Balanced Delimiters
 
-Ensures brackets \[\], braces {}, and parentheses () are properly matched
+Ensures braces {} for projections and the parentheses () of function arguments, such as :where(condition), are properly matched
 
-Valid: Orders(Status = 'Done')
-Invalid: Orders(Status = 'Done'
+Valid: Orders:where(Status = 'Done')
+Invalid: Orders:where(Status = 'Done'
 
 #### 
 
 Property Navigation
 
-Requires dots before projections and after filters/indexers
+Requires dots before projections and after filters and functions
 
 Valid: Country.{Id}
 Invalid: Country{Id}
@@ -78,6 +78,15 @@ Invalid: {(Name:upper)}
 
 #### 
 
+Removed Syntax (5.0)
+
+Reports the indexer \[...\] and the filter Collection(condition), which were removed in 5.0, and names the function to use instead
+
+Valid: Orders:where(Status = 'Done'):orderBy(Date):first
+Invalid: Orders(Status = 'Done')\[0 asc Date\]
+
+#### 
+
 Operators
 
 Only allows valid operators: =, !=, >, <, >=, <=, contains, startswith, endswith
@@ -99,13 +108,13 @@ Projection with dot notation
 
 Root projection
 
-`Orders(Status = 'Done').Items`
+`Orders:where(Status = 'Done').Items`
 
 Filter with navigation
 
-`Provinces[0 asc Name].Name`
+`Provinces:orderBy(Name):first.Name`
 
-Indexer with navigation
+Sort, pick the first item, then navigate
 
 `{Id, FullName: (Name:upper)}`
 
@@ -117,7 +126,7 @@ Computed expression with alias
 
 Missing dot before projectionRule: Property Navigation
 
-`Orders(Status = 'Done')Items`
+`Orders:where(Status = 'Done')Items`
 
 Missing dot after filterRule: Property Navigation
 
@@ -129,9 +138,17 @@ Computed expression without aliasRule: Computed Expressions
 
 Unknown functionRule: Function Validation
 
-`Orders(Status == 'Done')`
+`Orders:where(Status == 'Done')`
 
 Invalid operator (use = not ==)Rule: Operators
+
+`Orders(Status = 'Done')`
+
+The filter was removed in 5.0: use :where(...)Rule: Removed Syntax
+
+`Orders[0 asc Date]`
+
+The indexer was removed in 5.0: use :orderBy(...) with :first, :offset or :limitRule: Removed Syntax
 
 ## How It Works
 

@@ -229,7 +229,7 @@ public class MemberResponseProfile : ProfileOf<MemberResponse>
  
         UseDistributedKey<CountryDistributedKey>()
             .Of(x => x.CountryId)                           // key produced by the rule above
-            .For(x => x.Provinces, "Provinces[asc Name]");  // level 3
+            .For(x => x.Provinces, "Provinces:orderBy(Name)");  // level 3
     }
 }
 ```

@@ -121,6 +121,18 @@ dotnet add package FxMap.EntityFrameworkCore --version <latest>
 dotnet add package FxMap.RabbitMq --version <latest>
 ```
 
+### Minimum versions of the dependencies
+
+Since 4.1.4 every package is free of known vulnerable dependencies. The minimum versions of three dependencies were raised, so an application that pins an older one has to upgrade it:
+
+| Package | Dependency | Minimum |
+| --- | --- | --- |
+| FxMap.MongoDb | MongoDB.Driver | 3.9.0 |
+| FxMap.HotChocolate | HotChocolate.AspNetCore | 15.1.14 |
+| FxMap.EntityFrameworkCore | Microsoft.Extensions.Caching.Memory | 8.0.1 |
+
+Upgrading from an older version? Some releases have breaking changes: see the [migration guides](Migration-Overview).
+
 ## Verify Installation
 
 After installation, verify the packages are correctly installed.

@@ -134,7 +134,7 @@ public class SalesReportResponseProfile : ProfileOf<SalesReportResponse>
 ## Advanced: Yearly Performance Report
 
 ```plaintext
-Orders(Year = 2024, Status != 'Cancelled'):groupBy(Month).{
+Orders:where(Year = 2024, Status != 'Cancelled'):groupBy(Month).{
     Month,
     :count as OrderCount,
     :sum(Total) as Revenue,

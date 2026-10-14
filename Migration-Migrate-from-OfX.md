@@ -14,7 +14,7 @@ Curious why the attribute design gave way to a fluent API? Read [the story behin
 
 ### Stays the same
 
--   The [expression language](Expressions-Overview): `Country.Name`, `Orders:sum(Total)` and every other expression work unchanged.
+-   The [expression language](Expressions-Overview): `Country.Name`, `Orders:sum(Total)` and every other expression work unchanged. The one exception is the indexer and the filter, which 5.0 removed: see [Upgrade to 5.0](Migration-Upgrade-to-5-0) if your expressions use them.
 -   Transport registration: `AddNats`, `AddRabbitMq`, `AddKafka`, `AddAzureServiceBus`, `AddSqs`, `AddGrpcClients`.
 -   Configuration options: `ThrowIfException`, `SetRetryPolicy`, `SetRequestTimeOut`, `SetMaxNestingDepth`, `SetMaxConcurrentProcessing`.
 

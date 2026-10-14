@@ -133,7 +133,7 @@ public class UserProfileResponseProfile : ProfileOf<UserProfileResponse>
     (Address?.City ?? Address?.Country ?? 'Unknown') as Location,
     (IsActive ? 'Active' : 'Inactive') as Status,
     Orders:count as TotalOrders,
-    Orders(Status = 'Done'):sum(Total) as TotalSpent
+    Orders:where(Status = 'Done'):sum(Total) as TotalSpent
 }
  
 # Complex condition

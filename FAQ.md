@@ -67,6 +67,10 @@ FxMap targets .NET 8, .NET 9 and .NET 10.
 
 A distributed key identifies an entity across services. The simplest option is a small shared contracts project with a `sealed class` implementing `IDistributedKey`. If services cannot share a type, use a string key on both sides: `UseDistributedKey("UserDistributedKey")`. The key is a name made of identifiers separated by dots, such as `UserDistributedKey` or `MyApp.Keys.UserKey` (letters, digits and underscores in each part). It must match exactly on both sides, and both sides must also use the same form, either a type or a string.
 
+### [My expressions fail after upgrading to FxMap 5.0. What changed?](#upgrade-to-5-0)
+
+FxMap 5.0 removed the indexer (`Orders[0 10 asc Date]`) and the filter (`Orders(Status = 'Done')`) from the expression language. Use the functions `:where`, `:orderBy`, `:offset`, `:limit`, `:first` and `:last` instead, for example `Orders:where(Status = 'Done'):orderBy(Date):first`. FxMap.Analyzers 5.0 reports the old syntax as OFX001 when you build. An expression is parsed by the service that owns the data, so upgrade the owners and the consumers of those expressions in the same window. The upgrade guide has the full table of replacements: https://fxmapper.net/docs/migrate-to-v5/
+
 ## Transports and data
 
 ### [Which transports does FxMap support?](#transports)
@@ -91,10 +95,10 @@ FxMap batches lookups: one request per distributed key and dependency level, wit
 
 ### [Can I fetch more than a single property?](#expressions)
 
-Yes. `.For(...)` accepts an expression in FxMap's own expression language: navigation (`Country.Name`), filters (`Orders(Status = 'Done')`), aggregations (`Orders:sum(Total)`), projections (`{Id, Name}`), functions, coalesce, ternary and groupBy. Expressions are strings and are not C# or LINQ. See the [expression language](Expressions-Overview).
+Yes. `.For(...)` accepts an expression in FxMap's own expression language: navigation (`Country.Name`), filters (`Orders:where(Status = 'Done')`), aggregations (`Orders:sum(Total)`), projections (`{Id, Name}`), functions, coalesce, ternary and groupBy. Expressions are strings and are not C# or LINQ. See the [expression language](Expressions-Overview).
 
 ```csharp
-.For(x => x.TotalSpent, "Orders(Status = 'Done'):sum(Total)")
+.For(x => x.TotalSpent, "Orders:where(Status = 'Done'):sum(Total)")
 ```
 
 ## Reliability and operations
@@ -120,12 +124,6 @@ Join the [Discord server](https://discord.gg/XJNzPbqg7), open a [GitHub issue](h
 ### [Can an AI coding assistant write FxMap code?](#ai-assistants)
 
 Yes, and it does better with the right context. The [AI Skills](AI-Assistants-AI-Skills) page offers markdown files that teach assistants the real FxMap API, such as `MapDataAsync` and the registration order. A plain-text overview of the whole site is available at [llms.txt](https://fxmapper.net/llms.txt).
-
-## Still have a question?
-
-Ask in our community or open an issue; we read both.
-
-[Join our Discord](https://discord.gg/XJNzPbqg7)[Open an issue](https://github.com/quyvu01/FxMap/issues)
 
 ---
 _Source: https://fxmapper.net/docs/faq/ — the website is always the most up to date version._

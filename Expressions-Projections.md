@@ -86,7 +86,7 @@ public class UserProfileResponseProfile : ProfileOf<UserProfileResponse>
                 (IsActive = true ? 'Active' : 'Inactive') as Status,
                 Orders:count as TotalOrders
             }")
-            .For(x => x.RecentOrders, @"Orders(Status = 'Done')[0 10 desc OrderDate].{
+            .For(x => x.RecentOrders, @"Orders:where(Status = 'Done'):orderBy(OrderDate desc):limit(10).{
                 Id,
                 Total:round(2) as Amount,
                 Customer.Name as Buyer,
@@ -100,7 +100,7 @@ public class UserProfileResponseProfile : ProfileOf<UserProfileResponse>
 
 ```plaintext
 # Complex projection combining multiple features
-Orders(Status = 'Done')[0 10 desc OrderDate].{
+Orders:where(Status = 'Done'):orderBy(OrderDate desc):limit(10).{
     Id,
     OrderDate:format('yyyy-MM-dd') as Date,
     Total:round(2) as Amount,
@@ -116,7 +116,7 @@ Orders(Status = 'Done')[0 10 desc OrderDate].{
     (Address?.City ?? Address?.Country ?? 'Unknown') as Location,
     (IsActive ? 'Active' : 'Inactive') as Status,
     Orders:count as TotalOrders,
-    Orders(Status = 'Done'):sum(Total) as TotalSpent
+    Orders:where(Status = 'Done'):sum(Total) as TotalSpent
 }
 ```
 

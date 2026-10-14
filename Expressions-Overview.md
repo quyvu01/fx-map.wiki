@@ -6,9 +6,9 @@ A powerful expression language for flexible data querying and transformation. Na
 
 Property Access`Name, Country?.Province?.City`
 
-Filters`Orders(Status = 'Done' && Total > 100)`
+Filters`Orders:where(Status = 'Done' && Total > 100)`
 
-Indexers`Orders[0 10 desc Total]`
+Sorting & Paging`Orders:orderBy(Total desc):limit(10)`
 
 Functions`Name:upper, Price:round(2), CreatedAt:year`
 
@@ -31,13 +31,14 @@ Country?.Name                           # Null-safe
 Country.Province.City                   # Nested
  
 # Filters
-Orders(Status = 'Done')                 # Equal
-Orders(Total > 100 && Status = 'Active')# Multiple conditions
-Orders(Status = 'A' || Status = 'B')    # OR condition
+Orders:where(Status = 'Done')                   # Equal
+Orders:where(Total > 100 && Status = 'Active')  # Multiple conditions
+Orders:where(Status = 'A' || Status = 'B')      # OR condition
  
-# Indexers
-Orders[0 asc Date]                      # First item
-Orders[0 10 desc Total]                 # Top 10
+# Sorting and paging
+Orders:orderBy(Date):first                      # First item
+Orders:orderBy(Total desc):limit(10)            # Top 10
+Orders:orderBy(Date):offset(20):limit(10)       # Page 3 of 10
  
 # Functions
 Name:upper                              # String function
@@ -87,7 +88,7 @@ Orders:groupBy(Year, Month).{Year, Month, :sum(Total) as Total}
 3.  Logical: `&&`, `||`
 4.  Comparison: `=`, `!=`, `>`, `<`
 5.  Navigation: `.`
-6.  Filter/Indexer/Projection: `()` `[]` `.{}`
+6.  Projection: `.{}`
 7.  Function: `:`
 
 ### Literals
@@ -97,10 +98,16 @@ Orders:groupBy(Year, Month).{Year, Month, :sum(Total) as Total}
 -   **Boolean:** `true`, `false`
 -   **Null:** `null`
 
+### Strict Parsing (5.0)
+
+-   The indexer `Orders[0 10 asc Date]` and the filter `Orders(Status = 'Done')` are rejected. Use `:orderBy`, `:offset`, `:limit` and `:where`.
+-   Text left after an expression is an error: `Name )` throws `ExpressionParseException`. Before 5.0 it was ignored.
+-   See the [migration guide](Migration-Upgrade-to-5-0).
+
 ### Filter Comma = AND
 
 -   Comma `,` in filter equals `&&` (AND)
--   `Orders(A = 'x', B = 'y')` = `Orders(A = 'x' && B = 'y')`
+-   `Orders:where(A = 'x', B = 'y')` = `Orders:where(A = 'x' && B = 'y')`
 
 ---
 _Source: https://fxmapper.net/docs/expressions/ — the website is always the most up to date version._

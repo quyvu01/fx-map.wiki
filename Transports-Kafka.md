@@ -14,9 +14,9 @@ Or via Package Manager Console:
 Install-Package FxMap.Kafka
 ```
 
-## Client Configuration
+## Configuration
 
-Configure Kafka transport in your client application to fetch data from remote services:
+`AddKafka` takes the address of the brokers, and optionally TLS settings and the number of partitions and the replication factor of the topics FxMap creates. The same call is used on the service that needs data and on the service that owns it:
 
 ### Basic Configuration
 
@@ -29,61 +29,41 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddFxMap(cfg =>
 {
     cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config => config.BootstrapServers("localhost:9092"));
+    cfg.AddProfilesFromAssemblyContaining<SomeProfileAssemblyMarker>();
+    cfg.AddKafka(c => c.Host("localhost:9092"));
 });
  
 var app = builder.Build();
 app.Run();
 ```
 
-### Multiple Kafka Brokers
+### Several Brokers
+
+The host is handed to Kafka as its bootstrap servers, so a list of brokers separated by commas works:
 
 ```csharp
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config => config.BootstrapServers(
-        "kafka1.example.com:9092,kafka2.example.com:9092,kafka3.example.com:9092"
-    ));
-});
+cfg.AddKafka(c => c.Host("kafka1.example.com:9092,kafka2.example.com:9092,kafka3.example.com:9092"));
 ```
 
-### SASL/SSL Authentication
+### TLS
+
+`Ssl(...)` sets the TLS options of the connection. They are the SSL settings of the Kafka client: `SslCaLocation`, `SslCertificateLocation`, `SslKeyLocation`, `SslKeyPassword` and the others of `KafkaSslOptions`.
 
 ```csharp
-builder.Services.AddFxMap(cfg =>
+cfg.AddKafka(c =>
 {
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
+    c.Host("kafka.example.com:9093");
+    c.Ssl(o =>
     {
-        config.BootstrapServers("kafka.example.com:9093");
-        config.SecurityProtocol(SecurityProtocol.SaslSsl);
-        config.SaslMechanism(SaslMechanism.Plain);
-        config.SaslUsername(builder.Configuration["Kafka:Username"]);
-        config.SaslPassword(builder.Configuration["Kafka:Password"]);
+        o.SslCaLocation = "/certs/ca.pem";
+        o.SslCertificateLocation = "/certs/client.pem";
+        o.SslKeyLocation = "/certs/client.key";
+        o.SslKeyPassword = builder.Configuration["Kafka:KeyPassword"];
     });
 });
 ```
 
-### Production Configuration
-
-```csharp
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
-    {
-        config.BootstrapServers(builder.Configuration["Kafka:BootstrapServers"]);
-        config.ClientId("order-service");
-        config.SecurityProtocol(SecurityProtocol.SaslSsl);
-        config.SaslMechanism(SaslMechanism.Plain);
-        config.SaslUsername(builder.Configuration["Kafka:Username"]);
-        config.SaslPassword(builder.Configuration["Kafka:Password"]);
-        config.EnableIdempotence(true);
-        config.Acks(Acks.All);
-    });
-});
-```
+A process shares one Kafka producer between its client and its server.
 
 ## Service Implementation
 
@@ -128,7 +108,7 @@ builder.Services.AddScoped<IDistributedMapper, UserService>();
 builder.Services.AddFxMap(cfg =>
 {
     cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config => config.BootstrapServers("localhost:9092"));
+    cfg.AddKafka(c => c.Host("localhost:9092"));
 });
 ```
 
@@ -263,7 +243,7 @@ builder.Services.AddScoped<IDistributedMapper, UserService>();
 builder.Services.AddFxMap(cfg =>
 {
     cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config => config.BootstrapServers("localhost:9092"));
+    cfg.AddKafka(c => c.Host("localhost:9092"));
 });
  
 var app = builder.Build();
@@ -292,86 +272,41 @@ Scale out by adding more brokers and partitions without downtime or data loss.
 
 Extensive tooling including Kafka Streams, Kafka Connect, and third-party integrations.
 
-## Advanced Features
+## Partitions and Replication
 
-### Consumer Group Configuration
+Since 4.1.5 you can set the number of partitions and the replication factor of the topics that FxMap creates. Both were fixed at 1 before, which does not fit a cluster of several brokers or several instances of a service.
 
 ```csharp
-builder.Services.AddFxMap(cfg =>
+cfg.AddKafka(c =>
 {
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
-    {
-        config.BootstrapServers("localhost:9092");
-        config.GroupId("order-service-group");
-        config.AutoOffsetReset(AutoOffsetReset.Earliest);
-    });
+    c.Host("localhost:9092");
+    c.Partitions(6);          // partitions of the request topic of each distributed key (default 1)
+    c.ReplicationFactor(3);   // replication factor of the topics FxMap creates (default 1)
 });
 ```
 
-### Performance Tuning
+-   The requests are spread over the partitions, and the instances of a service share them as one consumer group. An instance gets whole partitions, so a topic needs at least as many partitions as the instances that should work at the same time.
+-   The values apply only when FxMap **creates** a topic. A topic that exists is not changed: increase its partitions with the tools of Kafka.
+-   The reply topic of a client is read by one consumer, so it keeps one partition.
+-   A cluster that has to survive the loss of a broker needs a replication factor of 3, and it cannot be higher than the number of brokers.
+-   The default stays 1, so nothing changes unless you set the values.
 
-```csharp
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
-    {
-        config.BootstrapServers("localhost:9092");
-        config.BatchSize(32768); // 32KB batch size
-        config.LingerMs(10); // Wait up to 10ms for batching
-        config.CompressionType(CompressionType.Snappy);
-        config.MaxInFlight(5); // Max unacknowledged requests
-    });
-});
-```
+### Topics
 
-### Partitioning Strategy
-
-```csharp
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
-    {
-        config.BootstrapServers("localhost:9092");
-        config.PartitionerType(PartitionerType.ConsistentRandom);
-        config.NumPartitions(10); // Number of topic partitions
-    });
-});
-```
-
-### Replication and Durability
-
-```csharp
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddKafka(config =>
-    {
-        config.BootstrapServers("localhost:9092");
-        config.Acks(Acks.All); // Wait for all replicas
-        config.EnableIdempotence(true); // Exactly-once semantics
-        config.MaxRetries(int.MaxValue);
-        config.RetryBackoffMs(100);
-    });
-});
-```
+Requests go to the topic `fxmap-request-topic-{distributed key full name}` (in lower case), which FxMap creates for you. Each application listens for responses on `fxmap-response-topic-[application.friendly.name]`. Do not use these topics for anything else.
 
 ### Performance Tips
 
--   Use multiple partitions to parallelize message processing across consumers
--   Enable compression (Snappy or LZ4) to reduce network bandwidth
--   Tune batch size and linger time to balance latency vs throughput
+-   Use as many partitions as the instances of a service that should work at the same time
+-   Requests are batched per distributed key, so a hundred objects make one request
 -   Monitor consumer lag and adjust the number of consumer instances
--   Use sticky partition assignment for better cache locality
 
 ### Important Notes
 
 -   Ensure Kafka brokers are running and accessible from all services
 -   Use the same bootstrap servers configuration across all services
 -   All services must have matching FxMap package versions
--   Configure appropriate replication factor for production environments
+-   Set the replication factor (usually 3) in a cluster, so the topics survive the loss of a broker
 -   Monitor disk space as Kafka persists all messages
 -   Consider topic retention policies based on your data requirements
 

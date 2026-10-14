@@ -49,8 +49,16 @@ Transform data with string, date/time, math, and collection functions using the 
 
 | Function | Syntax | Example | Description |
 | --- | --- | --- | --- |
+| Where | `:where(condition)` | `Orders:where(Status = 'Done')` | Keep the items that match the condition |
+| OrderBy | `:orderBy(Key [asc|desc], ...)` | `Orders:orderBy(Date desc)` | Sort by one or more properties (asc is the default) |
+| Offset | `:offset(n)` | `Orders:offset(5)` | Skip the first n items |
+| Limit | `:limit(n)` | `Orders:limit(10)` | Keep at most n items |
+| First | `:first` | `Orders:orderBy(Date):first` | The first item, or null if the collection is empty |
+| Last | `:last` | `Orders:orderBy(Date):last` | The last item, or null if the collection is empty |
 | Distinct | `:distinct(property)` | `Items:distinct(Name)` | Get unique property values |
 | Count | `:count` | `Items:count` | Count items in collection |
+
+Filtering, sorting and paging have their own page with the details and the limits: [Filters, Sorting & Paging](Expressions-Filters-Sorting-and-Paging).
 
 ## Chained Functions
 
@@ -116,16 +124,16 @@ Functions can be used within filter conditions:
 
 ```plaintext
 # Orders with more than 5 items
-Orders(Items:count > 5)
+Orders:where(Items:count > 5)
  
 # Case-insensitive comparison
-Users(Name:lower = 'john')
+Users:where(Name:lower = 'john')
  
 # Filter by year
-Orders(CreatedAt:year = 2024)
+Orders:where(CreatedAt:year = 2024)
  
 # Filter by days ago
-Orders(CreatedAt:daysAgo < 7)
+Orders:where(CreatedAt:daysAgo < 7)
 ```
 
 ---

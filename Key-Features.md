@@ -171,6 +171,8 @@ A skill for Claude Code, and a single instructions file for Cursor, GitHub Copil
 
 This site publishes [llms.txt](https://fxmapper.net/llms.txt) and [llms-full.txt](https://fxmapper.net/llms-full.txt), the whole documentation in plain text.
 
+[Get the AI skills](AI-Assistants-AI-Skills)
+
 ## Powerful Expressions
 
 Advanced filtering, aggregation, groupBy, and projection with intuitive SQL-like DSL, used inside `.For(x => x.Prop, "expression")` in your profiles.
@@ -183,7 +185,7 @@ public class OrderResponseProfile : ProfileOf<OrderResponse>
         UseDistributedKey<UserDistributedKey>()
             .Of(x => x.UserId)
             .For(x => x.CountryName,     "Province.Country.Name")
-            .For(x => x.CompletedOrders, "Orders(Status = 'Done')")
+            .For(x => x.CompletedOrders, "Orders:where(Status = 'Done')")
             .For(x => x.TotalSpent,      "Orders:sum(Total)")
             .For(x => x.UserDetails,     "{Id, Name, Address.City as CityName}")
             .For(x => x.OrdersByStatus,  "Orders:groupBy(Status).{Status, :count as Count}");

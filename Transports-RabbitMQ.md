@@ -254,6 +254,12 @@ var app = builder.Build();
 app.Run();
 ```
 
+## Recovery After an Outage
+
+Since 4.1.5 the consumer works again after the connection to the broker was lost. The client chooses the name of its reply queue (`fxmap-reply-<guid>`, exclusive and auto-delete), so the recovery declares the same queue again. Before 4.1.5 the broker chose the name, and a recovered connection declared a queue with another name while the requests kept the old one in `ReplyTo`: every request timed out until the process restarted.
+
+The consumer works again about 10 seconds after the broker is back, which is the recovery interval of the connection. A server whose start failed half way no longer ends with two consumers of the same queue when it is started again.
+
 ## Key Advantages
 
 ### Reliable Message Delivery

@@ -110,5 +110,6 @@ Built-in caching prevents duplicate requests within the same operation, reducing
 ### Error Handling & Retry
 
 Configurable retry policies and circuit breakers ensure resilient communication between services.
+
 ---
 _Source: https://fxmapper.net/docs/transports/ — the website is always the most up to date version._

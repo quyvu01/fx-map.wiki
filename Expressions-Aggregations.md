@@ -46,19 +46,19 @@ Combine filters with aggregations to get specific statistics:
 
 ```plaintext
 # Count completed orders
-Orders(Status = 'Done'):count
+Orders:where(Status = 'Done'):count
  
 # Sum of completed orders
-Orders(Status = 'Done'):sum(Total)
+Orders:where(Status = 'Done'):sum(Total)
  
 # Average for 2024
-Orders(Year = 2024):avg(Total)
+Orders:where(Year = 2024):avg(Total)
  
 # Max order in Q1
-Orders(Quarter = 1):max(Total)
+Orders:where(Quarter = 1):max(Total)
  
 # Count high-value orders
-Orders(Total > 1000):count
+Orders:where(Total > 1000):count
 ```
 
 ## Usage Example with Filters
@@ -82,13 +82,13 @@ public class UserAnalyticsResponseProfile : ProfileOf<UserAnalyticsResponse>
     {
         UseDistributedKey<UserDistributedKey>()
             .Of(x => x.UserId)
-            .For(x => x.CompletedOrdersCount, "Orders(Status = 'Done'):count")
-            .For(x => x.CompletedOrdersTotal, "Orders(Status = 'Done'):sum(Total)")
-            .For(x => x.AvgOrderThisYear, "Orders(CreatedAt:year = 2024):avg(Total)")
+            .For(x => x.CompletedOrdersCount, "Orders:where(Status = 'Done'):count")
+            .For(x => x.CompletedOrdersTotal, "Orders:where(Status = 'Done'):sum(Total)")
+            .For(x => x.AvgOrderThisYear, "Orders:where(CreatedAt:year = 2024):avg(Total)")
             .For(x => x.LargestEverOrder, "Orders:max(Total)")
             .For(x => x.FirstOrderDate, "Orders:min(CreatedAt)")
             .For(x => x.LastOrderDate, "Orders:max(CreatedAt)")
-            .For(x => x.PendingOrdersTotal, "Orders(Status = 'Pending'):sum(Total)");
+            .For(x => x.PendingOrdersTotal, "Orders:where(Status = 'Pending'):sum(Total)");
     }
 }
 ```
