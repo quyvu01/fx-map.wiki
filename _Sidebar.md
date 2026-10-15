@@ -62,6 +62,7 @@
 **Migration**
 - [Overview](Migration-Overview)
 - [Upgrade to 5.0](Migration-Upgrade-to-5-0)
+- [Upgrade to 5.1](Migration-Upgrade-to-5-1)
 - [Migrate from OfX](Migration-Migrate-from-OfX)
 
 **Release Notes**

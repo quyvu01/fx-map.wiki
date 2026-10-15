@@ -100,7 +100,7 @@ An expression is sent as text to the service that owns the data, and that servic
 
 ## Removed Public API
 
--   `IndexerNode` and `IExpressionNodeVisitor.VisitIndexer`. A custom visitor must drop its `VisitIndexer`; sorting is a `FunctionNode` of `FunctionType.OrderBy` now. `OrderDirection` stays.
+-   `IndexerNode` and `IExpressionNodeVisitor.VisitIndexer`. A custom visitor must drop its `VisitIndexer` (and since [5.1](Migration-Upgrade-to-5-1) the whole expression engine is internal); sorting is a `FunctionNode` of `FunctionType.OrderBy` now. `OrderDirection` stays.
 -   `ExpressionHelpers` and `ExpressionQueryableData`, a helper of the indexer that nothing in FxMap used. Copy the code you need: there is no replacement.
 -   The exceptions `DistributedMapException.CollectionFormatNotCorrected`, `CollectionIndexIncorrect` and `CollectionOrderDirectionIncorrect`.
 

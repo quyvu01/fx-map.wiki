@@ -137,8 +137,8 @@ builder.Services.AddFxMap(cfg =>
  
     // Retry policy
     cfg.SetRetryPolicy(
-        maxRetryCount: 3,
-        retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
+        retryCount: 3,
+        sleepDurationProvider: n => TimeSpan.FromSeconds(Math.Pow(2, n - 1)),   // waited before retry n
         onRetry: (exception, timeSpan) =>
         {
             Console.WriteLine($"Retry after {timeSpan}: {exception.Message}");

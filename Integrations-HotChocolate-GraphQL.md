@@ -54,7 +54,7 @@ builder.Services.AddFxMap(cfg =>
     cfg.AddProfilesFromAssemblyContaining<SomeProfileAssemblyMarker>();
     cfg.AddGrpcClients(c =>
         c.AddGrpcHosts("http://localhost:5001", "http://localhost:5002", "http://localhost:5003"));
-    cfg.SetRetryPolicy(3, retryAttempt => retryAttempt * TimeSpan.FromSeconds(2),
+    cfg.SetRetryPolicy(3, n => n * TimeSpan.FromSeconds(2),
         (e, ts) => Console.WriteLine($"Error: {e.Message}"));
 })
 .AddEntityFrameworkCore(cfg => cfg.AddDbContexts(typeof(Service1Context), typeof(OtherService1Context)))

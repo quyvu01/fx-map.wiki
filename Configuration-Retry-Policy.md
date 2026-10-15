@@ -1,26 +1,10 @@
 # Retry Policy
 
-Configure retry policies to make your FxMap operations resilient against transient failures and network issues.
+Try a failed request again, with a delay before each retry, and choose which failures are worth it.
 
-## Why Use Retry Policies?
+## Configuration
 
-In distributed systems, transient failures are inevitable. Retry policies help your application automatically recover from temporary issues without failing the entire operation.
-
-### Resilience
-
-Automatically recover from temporary network issues and service disruptions
-
-### Reliability
-
-Improve success rates by handling transient failures gracefully
-
-### Availability
-
-Keep your application running smoothly during temporary outages
-
-## Basic Retry Configuration
-
-Configure retry policy using the `SetRetryPolicy` method.
+`SetRetryPolicy` is called on the `cfg` of `AddFxMap`. Without it nothing is retried.
 
 ```csharp
 builder.Services.AddFxMap(cfg =>
@@ -28,233 +12,92 @@ builder.Services.AddFxMap(cfg =>
     cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
     cfg.AddProfilesFromAssemblyContaining<SomeProfileAssemblyMarker>();
  
-    // Configure retry policy
     cfg.SetRetryPolicy(
-        maxRetryCount: 3,
-        retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(2),
-        onRetry: (exception, timeSpan) =>
-        {
-            // Log retry attempts
-            logger.LogWarning(exception, 'Retry attempt');
-        }
-    );
+        retryCount: 3,                                              // retries after the first attempt (at most 4 attempts)
+        sleepDurationProvider: n => TimeSpan.FromMilliseconds(      // waited BEFORE retry n (1 = the first retry)
+            Random.Shared.Next(0, 200 * (1 << (n - 1)))),           // exponential backoff with jitter
+        onRetry: (ex, delay) => logger.LogWarning(ex, "Retry in {Delay}", delay),
+        shouldRetry: ex => ex is TimeoutException or IOException);  // retry only what can go away
 });
 ```
 
-## SetRetryPolicy Parameters
+| Parameter | Meaning |
+| --- | --- |
+| `retryCount` | The maximum number of retries after the first attempt. The default is 3, which makes at most 4 attempts. It cannot be negative. |
+| `sleepDurationProvider` | Returns the delay before a retry. Its parameter is the number of the retry, starting at 1 for the first retry. Without it the retries follow each other at once. |
+| `onRetry` | Called before each retry, with the exception of the attempt that failed and the delay that is about to be waited. It is not called for the last failure, because no retry follows it. |
+| `shouldRetry` | Since 5.1. Decides whether an exception is worth a retry. When it returns `false` the exception is thrown at once, without a delay. Without it every exception is retried, except when the caller cancelled. |
 
-1
+## What Happens, Step by Step
 
-### maxRetryCount
+1.  The request is sent. If it succeeds, that is all.
+2.  If it fails and retries are left, `shouldRetry` is asked (when you set it). If it says no, the exception is thrown at once.
+3.  Otherwise the delay of the retry is calculated, `onRetry` is called with the exception and the delay, and the delay is waited. **The delay comes before the retry**, and nothing is waited after the last failure.
+4.  The request is sent again. After the last attempt fails, **the last exception** is thrown.
+5.  If the caller cancels the request, nothing more is retried, and a delay that is being waited ends.
 
-The maximum number of retry attempts before giving up.
+## Choosing the Delay
 
-```plaintext
-// Retry up to 3 times
-maxRetryCount: 3
- 
-// No retries (fail immediately)
-maxRetryCount: 0
- 
-// Very aggressive retrying
-maxRetryCount: 10
-```
-
-2
-
-### retryDelayProvider
-
-A function that determines how long to wait before each retry attempt.
-
-```plaintext
-// Fixed delay: always wait 2 seconds
-retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(2)
- 
-// Linear backoff: 1s, 2s, 3s, 4s...
-retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(retryAttempt)
- 
-// Exponential backoff: 2s, 4s, 8s, 16s...
-retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt))
- 
-// Custom calculation
-retryDelayProvider: retryAttempt => TimeSpan.FromMilliseconds(retryAttempt * 500)
-```
-
-3
-
-### onRetry (Optional)
-
-A callback invoked whenever a retry occurs. Useful for logging and monitoring.
+### Fixed
 
 ```csharp
-// Log to console
-onRetry: (exception, timeSpan) =>
-{
-    Console.WriteLine($"Retry after {timeSpan}: {exception.Message}");
-}
- 
-// Log using ILogger
-onRetry: (exception, timeSpan) =>
-{
-    _logger.LogWarning(exception, "Retrying operation after {Delay}", timeSpan);
-}
- 
-// Send metrics
-onRetry: (exception, timeSpan) =>
-{
-    metrics.IncrementRetryCount();
-    _logger.LogWarning("Retry attempt due to: {Error}", exception.Message);
-}
+cfg.SetRetryPolicy(3, n => TimeSpan.FromMilliseconds(500));
 ```
 
-## Retry Strategies
-
-Different scenarios call for different retry strategies:
-
-### Fixed Delay Strategy
-
-Wait a constant amount of time between each retry. Simple and predictable.
+### Linear
 
 ```csharp
-cfg.SetRetryPolicy(
-    maxRetryCount: 3,
-    retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(2),
-    onRetry: (e, ts) => Console.WriteLine($"Fixed delay retry: {ts}")
-);
- 
-// Retry pattern: 2s → 2s → 2s
+cfg.SetRetryPolicy(3, n => TimeSpan.FromMilliseconds(200 * n));          // 200, 400, 600 ms
 ```
 
-**Best for:** Fast-recovering services, rate-limited APIs with fixed windows
-
-### Linear Backoff Strategy
-
-Increase the delay linearly with each retry attempt.
+### Exponential, with a cap
 
 ```csharp
-cfg.SetRetryPolicy(
-    maxRetryCount: 5,
-    retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(retryAttempt),
-    onRetry: (e, ts) => Console.WriteLine($"Linear backoff: {ts}")
-);
- 
-// Retry pattern: 1s → 2s → 3s → 4s → 5s
+cfg.SetRetryPolicy(5, n => TimeSpan.FromSeconds(Math.Min(Math.Pow(2, n - 1), 10)));   // 1, 2, 4, 8, 10 s
 ```
 
-**Best for:** Moderate load scenarios, services with variable recovery times
-
-### Exponential Backoff Strategy
-
-Double the delay with each retry. Recommended for most scenarios.
+### Exponential, with jitter
 
 ```csharp
-cfg.SetRetryPolicy(
-    maxRetryCount: 3,
-    retryDelayProvider: retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)),
-    onRetry: (e, ts) => Console.WriteLine($"Exponential backoff: {ts}")
-);
- 
-// Retry pattern: 2s → 4s → 8s
+cfg.SetRetryPolicy(3, n => TimeSpan.FromMilliseconds(Random.Shared.Next(0, 200 * (1 << (n - 1)))));
 ```
 
-**Best for:** High-load scenarios, distributed systems, preventing thundering herd
+Jitter spreads the retries of many callers in time, so they do not all come back at the same moment.
 
-### Capped Exponential Backoff
+## What Is Retried
 
-Exponential backoff with a maximum delay cap to prevent extremely long waits.
+-   A request that goes through a **transport** (gRPC, NATS, RabbitMQ, Kafka, Azure Service Bus, SQS) is retried.
+-   A request that a **local handler** answers, because the service owns the data, is not retried. Its errors are thrown at once. (In 5.0.0 a local handler was retried.)
+-   `ThrowIfException()` is not needed. Without it (the default) the error of a request is suppressed only **after the last attempt**, and the property stays empty, as before. With it, the last exception is thrown. Before 5.1 the policy did nothing when `ThrowIfException()` was not called, because the suppression swallowed every failure before the policy saw it.
 
-```csharp
-cfg.SetRetryPolicy(
-    maxRetryCount: 5,
-    retryDelayProvider: retryAttempt =>
-    {
-        var delay = TimeSpan.FromSeconds(Math.Pow(2, retryAttempt));
-        var maxDelay = TimeSpan.FromSeconds(30);
-        return delay > maxDelay ? maxDelay : delay;
-    },
-    onRetry: (e, ts) => Console.WriteLine($"Capped backoff: {ts}")
-);
- 
-// Retry pattern: 2s → 4s → 8s → 16s → 30s (capped)
-```
+### The request timeout covers all the attempts
 
-**Best for:** Long-running operations, preventing excessive delays
+The [request timeout](Configuration-Service-Registration) (30 seconds by default, `cfg.SetRequestTimeOut(...)`) is counted for the whole request, the delays included. When it is over, nothing is retried. So a request that fails because nobody answered in time is usually not retried: the retries help with the failures that come back quickly, such as a connection that was refused or lost. If you add retries, keep the timeout short enough for the worst case you can accept.
 
-## Production-Ready Example
+## Changed in 5.1
 
-Here's a production-ready retry configuration with logging:
+The retry policy of 5.0.0 did not do what its name says. 5.1 fixes it, so check your code if you counted on the old behavior:
 
-```csharp
-using Microsoft.Extensions.Logging;
- 
-var builder = WebApplication.CreateBuilder(args);
- 
-builder.Services.AddFxMap(cfg =>
-{
-    cfg.AddEntitiesFromAssemblyContaining<SomeEntityAssemblyMarker>();
-    cfg.AddProfilesFromAssemblyContaining<SomeProfileAssemblyMarker>();
- 
-    // Production-ready retry policy
-    cfg.SetRetryPolicy(
-        maxRetryCount: 3,
-        retryDelayProvider: retryAttempt =>
-        {
-            // Exponential backoff with jitter to prevent thundering herd
-            var baseDelay = Math.Pow(2, retryAttempt);
-            var jitter = Random.Shared.NextDouble() * 0.5; // 0-50% jitter
-            var totalSeconds = baseDelay * (1 + jitter);
-            return TimeSpan.FromSeconds(totalSeconds);
-        },
-        onRetry: (exception, timeSpan) =>
-        {
-            var logger = builder.Services
-                .BuildServiceProvider()
-                .GetRequiredService<ILogger<Program>>();
- 
-            logger.LogWarning(
-                exception,
-                "FxMap operation failed. Retrying after {Delay}. Error: {Message}",
-                timeSpan,
-                exception.Message
-            );
-        }
-    );
-})
-.AddEntityFrameworkCore(options => options.AddDbContexts(typeof(TestDbContext), typeof(OtherDbContext)...)});
-.AddRabbitMq(config => { ... });
-```
+| Before 5.1 | From 5.1 |
+| --- | --- |
+| The delay was waited after a failed retry. The first retry followed at once, and the policy still slept after the last failure. | The delay is waited before each retry, and nothing after the last attempt. |
+| `onRetry` was called after the wait, for the failure of a retry, and never for the first failure. | `onRetry` is called before each retry, with the exception of the failed attempt and the delay. |
+| The first exception was thrown. | The last exception is thrown. |
+| With `ThrowIfException()` not called, nothing was retried. | A request through a transport is retried, and its error is suppressed after the last attempt. |
+| A local handler was retried. | A local handler is not retried. |
+| A caller that cancelled did not stop the retries. | A cancel stops the retries, also while a delay is waited. |
+| Every exception was retried. | `shouldRetry` can refuse a retry. |
 
-## Default Behavior
+See the [upgrade guide for 5.1](Migration-Upgrade-to-5-1).
 
-### No Retries by Default
+## Good Practice
 
-If you don't call `SetRetryPolicy`, FxMap will not retry failed operations. Operations will fail immediately on the first error.
+-   Retry only what can go away. Use `shouldRetry` to retry a timeout or a lost connection, and not an error that the same request will cause again.
+-   Log in `onRetry`, so retries do not happen silently.
+-   Keep `retryCount` small and add jitter to the delay.
+-   Remember that a retry sends the same request again: an owner can receive it more than once, so answering it must not have side effects.
 
-## What Operations Are Retried?
-
-The retry policy applies to these FxMap operations:
-
-**Database queries** - Fetching data from EF Core or MongoDB
-
-**Transport requests** - Communication via RabbitMQ, NATS, gRPC, etc.
-
-**Handler execution** - Custom handler request processing
-
-### Best Practices
-
--   Use exponential backoff for production systems to prevent overwhelming services
--   Add jitter to prevent thundering herd problems in distributed systems
--   Set reasonable maxRetryCount (3-5 is typical) to avoid excessive delays
--   Always implement the onRetry callback for monitoring and alerting
--   Consider circuit breaker patterns for long-term failures
--   Test your retry logic to ensure it behaves as expected
-
-### Common Pitfalls
-
--   Too many retries can cause cascading failures and slow response times
--   Fixed delays can create synchronized retry storms across services
--   Retrying non-idempotent operations can cause data inconsistencies
--   Not logging retries makes it difficult to diagnose intermittent issues
+A retry policy does not replace the [supervisor](Configuration-Supervisor): the policy retries a request, and the supervisor restarts a server of a message transport that failed.
 
 ---
 _Source: https://fxmapper.net/docs/configuration/retry-policy/ — the website is always the most up to date version._

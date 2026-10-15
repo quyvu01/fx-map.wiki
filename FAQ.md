@@ -71,6 +71,10 @@ A distributed key identifies an entity across services. The simplest option is a
 
 FxMap 5.0 removed the indexer (`Orders[0 10 asc Date]`) and the filter (`Orders(Status = 'Done')`) from the expression language. Use the functions `:where`, `:orderBy`, `:offset`, `:limit`, `:first` and `:last` instead, for example `Orders:where(Status = 'Done'):orderBy(Date):first`. FxMap.Analyzers 5.0 reports the old syntax as OFX001 when you build. An expression is parsed by the service that owns the data, so upgrade the owners and the consumers of those expressions in the same window. The upgrade guide has the full table of replacements: https://fxmapper.net/docs/migrate-to-v5/
 
+### [After upgrading to FxMap 5.1 my code says a configurator type is inaccessible. What changed?](#upgrade-to-5-1)
+
+FxMap 5.1 made the public API smaller. The configuration is published by interfaces, and the classes that implement them, with the expression engine, are internal. Code that names `MapConfigurator`, `NatsClientSetting`, `KafkaConfigurator` and similar types must use the interface instead (`IMapConfigurator`, `INatsConfigurator`, `IKafkaConfigurator`...). Code that only writes `AddFxMap(cfg => ...)` with a lambda is not affected. 5.1 also fixes the retry policy: the delay is waited before each retry, the last exception is thrown, and a local handler is no longer retried. See https://fxmapper.net/docs/migrate-to-v5-1/
+
 ## Transports and data
 
 ### [Which transports does FxMap support?](#transports)
