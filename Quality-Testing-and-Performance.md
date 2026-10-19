@@ -1,28 +1,30 @@
 # Testing & Performance
 
-What FxMap is tested against: the automated test suite, real databases and brokers, line coverage by package, and a load test of every transport on the sample services.
+What FxMap is tested against: the automated test suite, real databases and brokers, line coverage, and a load test of every transport on the sample services.
 
 ## At a glance
 
-826
+1,173
 
-automated tests
+automated tests in the run on real infrastructure
 
-803 / 0
+~215
 
-passed / failed in the last full run
+tests added in 5.1.1
 
-62%
+82.6%
 
-line coverage of the main suite
+line coverage, up from 70.7%
 
 8, 9, 10
 
 .NET versions, every test on all three in CI
 
-From a full run on October 12, 2026 (net10.0 (CI runs net8.0, net9.0, net10.0)). 6 tests run only on the Azure Service Bus emulator in CI, and are not in the passed count. The full report is in the repository: [docs/testing/verification.md](https://github.com/quyvu01/FxMap/blob/main/docs/testing/verification.md).
+Figures of the 5.1.1 release notes (the test count is of the run on real databases and brokers, and it was 957 before). The breakdown below is of the run on October 12, 2026, with 826 tests. The report is in the repository: [docs/testing/verification.md](https://github.com/quyvu01/FxMap/blob/main/docs/testing/verification.md).
 
 ## The test suite
+
+Run of October 12, 2026, 826 tests. 5.1.1 added about 215 more, mostly for every function of the expression language on MongoDB and PostgreSQL, the pipelines, and the configuration of every transport.
 
 | Area | Tests |
 | --- | --- |
@@ -43,29 +45,17 @@ The unit tests cover the mapper (discovery in object graphs, batching by key and
 
 ## Line coverage
 
-Measured on the main suite: **62.2%** overall. By package:
+**82.6%** overall in 5.1.1, up from 70.7%. The marker on each bar is the value before. These are the figures the release notes give:
 
-FxMap.EntityFrameworkCore88.2%
+All packages70.7% → 82.6%
 
-FxMap.Aws.Sqs87.1%
+FxMap.MongoDb55% → 89%
 
-FxMap.RabbitMq85.5%
+MongoDB translation43% → 90%
 
-FxMap.Nats82.5%
+LINQ builder (expression language)46% → 80%
 
-FxMap.Kafka69.6%
-
-FxMap67.0%
-
-FxMap.Grpc52.4%
-
-FxMap.MongoDb50.8%
-
-FxMap.HotChocolate0.0%
-
-FxMap.Azure.ServiceBus0.0%
-
-Measured on the run above; Service Bus is covered only by the CI emulator job (not in this figure); HotChocolate has no tests yet. The numbers are what they are: the data providers and the transports are covered by tests against real infrastructure, and HotChocolate is the gap.
+Generated gRPC code is not counted; the Azure Service Bus transport is covered only by the emulator job of the CI (13% on a machine without the emulator). The release notes list the packages whose coverage changed most; the other packages are not listed there.
 
 ## Load test
 
@@ -110,7 +100,22 @@ Running the providers and the transports for real, end to end, found defects tha
 
 -   ThrowIfException() ignored when called after AddGrpcClients
 
-SQS and NATS: no defect found.
+### MongoDB (5.1.1)
+
+-   avg answered the sum, and any/all gave wrong answers because the condition read text instead of the field of the item
+-   endswith failed the request, and contains and startswith read the value as a regular expression
+-   a collection projected from a field answered {}
+
+### Expression language (5.1.1)
+
+-   Address?.City threw NullReferenceException when Address was null
+-   && and || in a ternary were a parse error
+
+### Configuration (5.1.1)
+
+-   AddProfileConfig and AddEntityConfig registered twice threw; a RabbitMQ channel pool of 0 or less was accepted
+
+SQS and NATS: no defect found. In 5.1.1 the same list of 81 expressions was run through the LINQ builder, PostgreSQL and MongoDB: PostgreSQL answered all of them as documented.
 
 ## Run it yourself
 

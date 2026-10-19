@@ -151,7 +151,7 @@ builder.Services.AddFxMap(cfg => { ... })
 
 Battle-tested in production environments with comprehensive test coverage and robust error handling.
 
-800+
+1,100+
 
 Automated Tests
 
